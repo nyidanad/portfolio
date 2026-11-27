@@ -19,7 +19,6 @@
 
 .card:hover {
   border-color: var(--cyan);
-  border-bottom-width: 4px;
   box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--cyan) 40%, transparent);
 }
 

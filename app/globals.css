@@ -26,12 +26,12 @@ img { max-width: 100%; }
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #eef3fa;
+  --bg: #ecf0f7;
   --panel: #fcfdff;
   --line: #bfcee4;
   --grid: rgba(10, 90, 200, 0.08);
   --cyan: #0a6cff;
-  --mint: #10a36e;
+  --mint: #12af75;
   --amber: #e8840a;
   --vio: #8b5cf6;
   --red: #e5393b;
@@ -48,6 +48,44 @@ html {
 body {
   background: var(--bg-image) top left / auto no-repeat fixed, var(--bg);
   font-family: var(--sans);
+}
+
+body::after {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 22vh;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--line) 2%, transparent) 78%,
+    color-mix(in srgb, var(--line) 14%, transparent) 94%,
+    color-mix(in srgb, var(--line) 28%, transparent) 100%
+  );
+  filter: drop-shadow(0 0 20px color-mix(in srgb, var(--cyan) 18%, transparent));
+  animation: screen-scan 7s linear infinite;
+  will-change: transform;
+  z-index: -1;
+}
+
+@keyframes screen-scan {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    display: none;
+  }
 }
 
 .dot {
@@ -85,7 +123,7 @@ body {
 .spot {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s;
@@ -98,7 +136,7 @@ body {
 :root[data-theme="light"] .spot {
   background: radial-gradient(
     circle 240px at var(--mx, 50%) var(--my, 50%),
-    rgb(147, 205, 255, 0.35),
+    rgba(157, 174, 190, 0.35),
     transparent 70%
   );
 }

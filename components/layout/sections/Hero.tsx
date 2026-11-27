@@ -14,7 +14,7 @@ export default function Hero() {
         {/* Title */}
         <div className="hero__intro">
           <h1 className="hero__name">Dániel Nyíri</h1>
-          <p className="hero__role">{">"} Software Engineer</p>
+          <p className="hero__role">{">"} Full-Stack Developer</p>
           <p className="hero__text">
             I build modern web and mobile applications, backends and CI/CD pipelines. My goal is clean code and a great user experience.
           </p>
@@ -42,9 +42,9 @@ export default function Hero() {
             />
           </div>
           <p className="hero__id-name">Dániel Nyíri</p>
-          <p className="hero__id-role">software engineer</p>
+          <p className="hero__id-role">IT sector</p>
           <div className="hero__id-meta">
-            <p>id: dev-2026</p>
+            <p>id: dev-8080</p>
             <p>access: root</p>
           </div>
 
