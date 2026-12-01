@@ -14,7 +14,7 @@
 
 .about__title {
   margin: 0 0 clamp(18px, 4vw, 40px);
-  font-size: 2.25rem;
+  font-size: clamp(32px, 6vw, 72px);
   line-height: 2.5rem;
   font-weight: 700;
 }
@@ -160,7 +160,7 @@
 /* ---------- Reszponzív ---------- */
 @media (min-width: 640px) {
   .about__container { padding-inline: 2rem; }
-  .about__title { font-size: 3rem; line-height: 1; }
+  .about__title { line-height: 1; }
   .about__panel { padding: 1.5rem; }
   .about__heading { font-size: 1.5rem; line-height: 2rem; }
   .about__timeline { margin-top: 1.5rem; font-size: 0.875rem; }
@@ -179,7 +179,7 @@
 
 @media (min-width: 1024px) {
   .about { padding-block: 6rem; }
-  .about__title { margin-bottom: 2.5rem; font-size: 4.5rem; }
+  .about__title { margin-bottom: 2.5rem; }
   .about__row { flex-direction: row; }
   .about__stack-label,
   .about__chip { font-size: 0.875rem; }

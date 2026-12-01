@@ -1,26 +1,29 @@
 import type { CSSProperties } from "react";
 import { LuArrowUpRight, LuDownload } from "react-icons/lu";
 import { docColors, docIcons, documents } from "@/config/docs";
+import { Locale, translations } from "@/config/i18n";
 import "./Docs.component.css";
 
-export default function Docs() {
+export default function Docs({ locale }: { locale: Locale }) {
+  const t = translations[locale].docs;
+
   return (
     <section id="docs" className="docs">
       <div className="docs__container">
         <h2 className="docs__title">
           <span className="docs__title-accent">&gt; </span>
-          Documents
+          {t.title}
         </h2>
 
         {/* Table */}
         <div className="docs__table">
           {/* Header */}
           <div className="docs__head">
-            <p>filename</p>
+            <p>{t.filename}</p>
             <div className="docs__head-meta">
-              <p>type</p>
-              <p>size</p>
-              <p>last update</p>
+              <p>{t.type}</p>
+              <p>{t.size}</p>
+              <p>{t.lastUpdate}</p>
             </div>
             <p />
           </div>
@@ -47,7 +50,7 @@ export default function Docs() {
                     <Icon size="1em" aria-hidden="true" />
                   </div>
                   <div className="docs__texts">
-                    <p className="docs__name">{doc.name}</p>
+                    <p className="docs__name">{t.names[doc.key]}</p>
                     <p className="docs__file">{doc.file_name}</p>
                   </div>
                 </div>

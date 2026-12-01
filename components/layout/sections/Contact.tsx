@@ -1,22 +1,25 @@
 import { contact } from "@/config/contact";
 import CopyButton from "@/components/ui/CopyButton";
 import ContactForm from "@/components/ui/ContactForm";
+import { Locale, translations } from "@/config/i18n";
 import "./Contact.component.css";
 
-export default function Contact() {
+export default function Contact({ locale }: { locale: Locale }) {
+  const t = translations[locale].contact;
+
   return (
     <section id="contact" className="contact">
       <div className="contact__container">
         <h2 className="contact__title">
           <span className="contact__title-accent">&gt; </span>
-          Contact Me
+          {t.title}
         </h2>
 
         <div className="contact__grid">
           {/* Infos */}
           <div className="contact__info">
             <p className="contact__text">
-              New project or collaboration? Send me a message, and I&apos;ll get back to you within a day.
+              {t.message}
             </p>
 
             <a href={`mailto:${contact.email}`} className="contact__email">
@@ -26,7 +29,8 @@ export default function Contact() {
             <div className="contact__actions">
               <CopyButton
                 text={contact.email}
-                label="Copy email"
+                label={t.copyEmail}
+                locale={locale}
                 className="contact__btn"
               />
               <a
@@ -50,7 +54,7 @@ export default function Contact() {
 
           {/* Form */}
           <div className="contact__form">
-            <ContactForm />
+            <ContactForm locale={locale} />
           </div>
         </div>
       </div>

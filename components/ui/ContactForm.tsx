@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { contact } from "@/config/contact";
+import { Locale, translations } from "@/config/i18n";
 import "./ContactForm.component.css";
 
-export default function ContactForm() {
+export default function ContactForm({ locale }: { locale: Locale }) {
+  const t = translations[locale].contact.form;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -18,7 +20,7 @@ export default function ContactForm() {
   return (
     <div className="contact-form">
       <label className="contact-form__label">
-        name
+        {t.name}
         <input
           type="text"
           autoComplete="name"
@@ -28,7 +30,7 @@ export default function ContactForm() {
         />
       </label>
       <label className="contact-form__label">
-        email
+        {t.email}
         <input
           type="email"
           autoComplete="email"
@@ -38,7 +40,7 @@ export default function ContactForm() {
         />
       </label>
       <label className="contact-form__label">
-        message
+        {t.message}
         <textarea
           rows={4}
           value={message}
@@ -47,7 +49,7 @@ export default function ContactForm() {
         />
       </label>
       <button type="button" onClick={send} className="contact-form__submit">
-        Send message
+        {t.send}
       </button>
     </div>
   );

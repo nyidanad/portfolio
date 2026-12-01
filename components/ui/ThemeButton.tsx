@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { LuMoon, LuSun } from "react-icons/lu";
+import { Locale, translations } from "@/config/i18n";
 import "./ThemeButton.component.css";
 
 type Theme = "dark" | "light";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ locale }: { locale: Locale }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
@@ -24,7 +25,13 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button className="theme-toggle" type="button" onClick={toggle}>
+    <button
+      className="theme-toggle"
+      type="button"
+      onClick={toggle}
+      aria-label={translations[locale].themeToggle}
+      title={translations[locale].themeToggle}
+    >
       {theme === "dark" ? (
         <LuMoon size={18} className="theme-toggle__icon" />
       ) : (

@@ -1,8 +1,9 @@
 export type ProjectType = "Web" | "Mobile" | "Backend" | "DevOps" | "Engineer";
 export type Filter = "All" | ProjectType;
+export type ProjectKey = "listify" | "cadcam-lathe-chuck";
 
 export interface Project {
-  key: string;
+  key: ProjectKey;
   name: string;
   type: ProjectType;
   color: string;

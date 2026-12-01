@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Locale, translations } from "@/config/i18n";
 import "./Hero.component.css";
 
-export default function Hero() {
+export default function Hero({ locale }: { locale: Locale }) {
+  const t = translations[locale].hero;
+
   return (
     <section id="overview" className="hero">
       {/* Glow */}
@@ -13,17 +16,15 @@ export default function Hero() {
       <div className="hero__inner">
         {/* Title */}
         <div className="hero__intro">
-          <h1 className="hero__name">Dániel Nyíri</h1>
-          <p className="hero__role">{">"} Full-Stack Developer</p>
-          <p className="hero__text">
-            I build modern web and mobile applications, backends and CI/CD pipelines. My goal is clean code and a great user experience.
-          </p>
+          <h1 className="hero__name">{t.name}</h1>
+          <p className="hero__role">{">"} {t.role}</p>
+          <p className="hero__text">{t.description}</p>
           <div className="hero__actions">
             <Link href="#projects" className="hero__btn hero__btn--primary">
-              View Projects
+              {t.viewProjects}
             </Link>
             <Link href="#contact" className="hero__btn hero__btn--outline">
-              Contact Me
+              {t.contactMe}
             </Link>
           </div>
         </div>
@@ -32,7 +33,7 @@ export default function Hero() {
         <div className="hero__id-card">
           <div className="hero__photo">
             <Image
-              alt="profile"
+              alt={t.profileAlt}
               src="/portfolio/images/CV-profile-2026.jpg"
               width={1000}
               height={1000}
@@ -41,11 +42,11 @@ export default function Hero() {
               className="hero__photo-img"
             />
           </div>
-          <p className="hero__id-name">Dániel Nyíri</p>
-          <p className="hero__id-role">IT sector</p>
+          <p className="hero__id-name">{t.name}</p>
+          <p className="hero__id-role">{t.sector}</p>
           <div className="hero__id-meta">
-            <p>id: dev-8080</p>
-            <p>access: root</p>
+            <p>{t.id}: dev-8080</p>
+            <p>{t.access}: root</p>
           </div>
 
           {/* Barcode */}

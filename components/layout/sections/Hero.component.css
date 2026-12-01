@@ -47,6 +47,7 @@
 
 .hero__name {
   margin: 0;
+  margin-bottom: 8px;
   font-size: clamp(52px, 9vw, 104px);
   font-weight: 700;
   line-height: 1;
@@ -80,7 +81,7 @@
   padding: clamp(10px, 1.4vw, 12px) clamp(16px, 2.5vw, 24px);
   border-radius: 0.375rem;
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
-  font-size: clamp(14px, 1.6vw, 16px);
+  font-size: clamp(12px, 1.8vw, 16px);
   text-decoration: none;
 }
 
@@ -111,6 +112,7 @@
   border-radius: 18px;
   background-color: var(--panel);
   box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--cyan) 55%, transparent);
+  align-self: center;
 }
 
 .hero__photo {

@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { Locale, translations } from "@/config/i18n";
 import "./CopyButton.component.css";
 
 type CopyButtonProps = {
   text: string;
   label: string;
+  locale: Locale;
   className?: string;
 }
 
-export default function CopyButton({ text, label, className }: CopyButtonProps) {
+export default function CopyButton({ text, label, locale, className }: CopyButtonProps) {
+  const t = translations[locale].copy;
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   const copy = async () => {
@@ -24,7 +27,7 @@ export default function CopyButton({ text, label, className }: CopyButtonProps) 
 
   return (
     <button type="button" onClick={copy} className={`copy-button ${className ?? ""}`}>
-      {state === "copied" ? "Copied" : state === "failed" ? text : label}
+      {state === "copied" ? t.copied : state === "failed" ? t.failed : label}
     </button>
   );
 }

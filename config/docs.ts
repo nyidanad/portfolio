@@ -19,7 +19,7 @@ export const docColors: Record<DocType, ColorType> = {
 };
 
 export interface Document {
-  key: string;
+  key: "cv-hun" | "cv-eng";
   name: string;
   file_name: string;
   type: DocType;
@@ -36,7 +36,7 @@ export const documents: Document[] = [
     type: "pdf",
     size: "148 kb",
     lastModified: "2026/09/23",
-    href: "/docs/NyiriDaniel_CV-HUN.pdf"
+    href: "/portfolio/docs/NyiriDaniel_CV-HUN.pdf"
   },
   {
     key: "cv-eng",
@@ -45,6 +45,6 @@ export const documents: Document[] = [
     type: "pdf",
     size: "140 kb",
     lastModified: "2026/10/20",
-    href: "/docs/NyiriDaniel_CV-ENG.pdf"
+    href: "/portfolio/docs/NyiriDaniel_CV-ENG.pdf"
   },
 ]

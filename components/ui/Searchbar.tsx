@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { navLinks, quickActions } from "@/config/nav";
+import { getNavLinks, getQuickActions } from "@/config/nav";
+import { Locale, translations } from "@/config/i18n";
 import { IconType } from "react-icons";
 import { FaMagnifyingGlass } from "react-icons/fa6";
 import "./Searchbar.component.css";
@@ -15,22 +16,28 @@ interface Item {
   external?: boolean;
 }
 
-const items: Item[] = [
-  ...navLinks.map(({ label, href, icon }) => ({ label, href, icon, hint: "page" })),
-  ...quickActions,
-];
-
-export default function QuickSearch() {
+export default function QuickSearch({ locale }: { locale: Locale }) {
+  const t = translations[locale].search;
   const inputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
   const [modKey, setModKey] = useState("Ctrl");
 
+  const items = useMemo<Item[]>(() => [
+    ...getNavLinks(locale).map(({ label, href, icon }) => ({
+      label,
+      href,
+      icon,
+      hint: t.pageHint,
+    })),
+    ...getQuickActions(locale),
+  ], [locale, t.pageHint]);
+
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return q ? items.filter((i) => i.label.toLowerCase().includes(q)) : items;
-  }, [query]);
+  }, [items, query]);
 
   const close = useCallback(() => setOpen(false), []);
   const openPalette = useCallback(() => {
@@ -102,7 +109,7 @@ export default function QuickSearch() {
         className="quick-search__trigger"
       >
         <FaMagnifyingGlass size={14} />
-        <span className="quick-search__trigger-label">Quick search</span>
+        <span className="quick-search__trigger-label">{t.button}</span>
         <kbd className="quick-search__kbd">{modKey} K</kbd>
       </button>
 
@@ -117,7 +124,7 @@ export default function QuickSearch() {
             <div
               role="dialog"
               aria-modal="true"
-              aria-label="Quick search"
+              aria-label={t.dialogLabel}
               className="quick-search__dialog"
             >
               <input
@@ -128,13 +135,13 @@ export default function QuickSearch() {
                   setSelected(0);
                 }}
                 onKeyDown={onInputKey}
-                placeholder="Jump to a page or run an action…"
-                aria-label="Quick search"
+                placeholder={t.placeholder}
+                aria-label={t.dialogLabel}
                 className="quick-search__input"
               />
               <ul role="listbox" className="quick-search__list">
                 {results.length === 0 ? (
-                  <li className="quick-search__empty">No results</li>
+                  <li className="quick-search__empty">{t.noResults}</li>
                 ) : (
                   results.map((item, i) => {
                     const Icon = item.icon;

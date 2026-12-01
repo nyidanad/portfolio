@@ -1,18 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navLinks } from "@/config/nav";
+import { getNavLinks, navLinks } from "@/config/nav";
+import { Locale, translations } from "@/config/i18n";
 import Link from "next/link";
 import { FaBars, FaXmark } from "react-icons/fa6";
 
 import Searchbar from "../ui/Searchbar";
 import ThemeButton from "../ui/ThemeButton";
+import LanguageSwitcher from "../ui/LanguageSwitcher";
 import MobileMenu from "../ui/MobileMenu";
 import "./Navbar.component.css";
 
 const ids = navLinks.map((l) => l.href.slice(1));
 
-export default function Navbar() {
+export default function Navbar({ locale }: { locale: Locale }) {
+  const links = getNavLinks(locale);
+  const t = translations[locale].nav;
   const [active, setActive] = useState(ids[0]);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -49,11 +53,11 @@ export default function Navbar() {
       <nav className="navbar__bar">
         <div className="navbar__status">
           <span className="dot" />
-          <p className="navbar__status-text">Active job seeker</p>
+          <p className="navbar__status-text">{t.status}</p>
         </div>
 
         <ul className="navbar__links">
-          {navLinks.map(({ label, href }) => {
+          {links.map(({ label, href }) => {
             const isActive = active === href.slice(1);
 
             return (
@@ -72,13 +76,13 @@ export default function Navbar() {
 
         {/* Action buttons */}
         <div className="navbar__actions">
-          <Searchbar />
+          <Searchbar locale={locale} />
 
           {/* Hamburger – mobil + tablet */}
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             className="navbar__hamburger"
@@ -86,12 +90,13 @@ export default function Navbar() {
             {menuOpen ? <FaXmark size={16} /> : <FaBars size={16} />}
           </button>
 
-          <ThemeButton />
+          <LanguageSwitcher locale={locale} />
+          <ThemeButton locale={locale} />
         </div>
       </nav>
 
       {menuOpen && (
-        <MobileMenu navLinks={navLinks} active={active} setMenuOpen={setMenuOpen} />
+        <MobileMenu navLinks={links} active={active} setMenuOpen={setMenuOpen} />
       )}
     </header>
   );
