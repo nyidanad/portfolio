@@ -1,0 +1,103 @@
+.root-loading {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.root-loading__panel {
+  width: min(100%, 26rem);
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--panel) 92%, transparent);
+  text-align: center;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.2);
+}
+
+.root-loading__spinner {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 auto 1.5rem;
+  border: 2px solid var(--line);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: root-loading-spin 800ms linear infinite;
+}
+
+.root-loading__eyebrow {
+  margin: 0;
+  color: var(--cyan);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+.root-loading__title {
+  margin: 0.75rem 0 0.5rem;
+  color: var(--text);
+  font-family: var(--font-sans, system-ui), system-ui, sans-serif;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+}
+
+.root-loading__message {
+  margin: 0;
+  color: var(--mute);
+  font-size: 0.85rem;
+}
+
+.root-loading__progress {
+  height: 3px;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  background-color: var(--line);
+}
+
+.root-loading__progress span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background-color: var(--cyan);
+  animation: root-loading-progress 1.2s ease-in-out infinite;
+}
+
+.root-loading__link {
+  color: var(--mute);
+  font-size: 0.75rem;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.root-loading__link:hover {
+  color: var(--cyan);
+}
+
+@keyframes root-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes root-loading-progress {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root-loading__spinner,
+  .root-loading__progress span {
+    animation: none;
+  }
+
+  .root-loading__progress span {
+    width: 55%;
+  }
+}
