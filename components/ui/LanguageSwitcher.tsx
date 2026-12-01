@@ -30,7 +30,7 @@ export default function LanguageSwitcher({ locale }: { locale: Locale }) {
   const changeLanguage = (nextLocale: Locale) => {
     detailsRef.current?.removeAttribute("open");
     if (nextLocale !== locale) {
-      window.location.assign(`${basePath}/${nextLocale}${window.location.hash}`);
+      window.location.assign(`${basePath}/portfolio/${nextLocale}${window.location.hash}`);
     }
   };
 

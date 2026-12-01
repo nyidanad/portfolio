@@ -22,7 +22,7 @@ export default function DefaultPage() {
     setLocale(detectedLocale);
 
     const timeoutId = window.setTimeout(() => {
-      window.location.replace(`${basePath}/${detectedLocale}`);
+      window.location.replace(`${basePath}/portfolio/${detectedLocale}`);
     }, 650);
 
     return () => window.clearTimeout(timeoutId);
